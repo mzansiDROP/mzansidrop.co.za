@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MZANSI DROP | Connect. Sell. Scale. | AI-Powered Ecosystem</title>
+    <meta name="description" content="MZANSI DROP connects entrepreneurs to start, grow, and scale businesses through AI-powered solutions, referral earning, venture systems, and Dropa logistics.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --orange: #FF6A00;
+            --cyan: #00CFFF;
+            --black: #0A0A0A;
+            --white: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --orange-glow: rgba(255, 106, 0, 0.3);
+            --cyan-glow: rgba(0, 207, 255, 0.3);
+            --radius: 16px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: radial-gradient(circle at 25% 20%, rgba(255,106,0,0.06) 0%, transparent 50%),
+                              radial-gradient(circle at 75% 60%, rgba(0,207,255,0.05) 0%, transparent 50%),
+                              radial-gradient(circle at 50% 80%, rgba(255,106,0,0.04) 0%, transparent 50%);
+        }
+        .bg-dots {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+            background-image: radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10,10,10,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+        .navbar.scrolled {
+            background: rgba(10,10,10,0.95);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+        }
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 90px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .nav-logo img {
+            height: 90px;
+            width: auto;
+            object-fit: contain;
+        }
+        .inline-menu {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .inline-menu a {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .inline-menu a:hover, .inline-menu a.active-link {
+            background: var(--orange);
+            border-color: var(--orange);
+            transform: translateY(-2px);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 20px;
+            transition: var(--transition);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active-link {
+            color: var(--white);
+            background: rgba(255,255,255,0.06);
+        }
+        .nav-links a.nav-cta {
+            background: var(--orange);
+            color: var(--white);
+            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 22px;
+        }
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+        @media (max-width: 1024px) {
+            .nav-container {
+                height: 80px;
+                flex-wrap: nowrap;
+            }
+            .inline-menu {
+                display: none;
+            }
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: rgba(10,10,10,0.97);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 20px;
+                gap: 8px;
+                border-bottom: 1px solid var(--glass-border);
+                max-height: 70vh;
+                overflow-y: auto;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-links a {
+                padding: 12px 16px;
+                font-size: 0.95rem;
+                border-radius: 10px;
+                width: 100%;
+                text-align: center;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .nav-logo img {
+                height: 70px;
+            }
+        }
+
+        /* Hero section with rotating video background */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .hero-video.active {
+            opacity: 1;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10,10,10,0.7);
+            z-index: 0;
+        }
+        .video-indicator {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+            z-index: 2;
+            font-family: monospace;
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 120px 24px 40px;
+        }
+        .hero-content h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 .dot {
+            color: var(--orange);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 550px;
+            margin: 0 auto 32px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Rotating info banner (updated with division overviews) */
+        .rotating-banner {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 20px 30px;
+            margin: 20px auto 30px;
+            max-width: 750px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+        .rotating-banner h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--orange);
+        }
+        .rotating-banner p {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            color: #ddd;
+            line-height: 1.5;
+        }
+        .rotating-banner .btn-small {
+            background: var(--cyan);
+            color: var(--black);
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.2s;
+        }
+        .rotating-banner .btn-small:hover {
+            background: var(--orange);
+            color: white;
+            transform: scale(1.02);
+        }
+        .quick-menu {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 10px auto 20px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .quick-menu a {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 12px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .quick-menu a:hover, .quick-menu a.active-link {
+            background: var(--orange);
+            border-color: var(--orange);
+            transform: translateY(-2px);
+        }
+
+        /* Page sections (unchanged) */
+        .page-section {
+            transition: display 0.2s;
+        }
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 24px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .section-dark {
+            background: rgba(0,0,0,0.3);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .section-bg-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            border-radius: inherit;
+        }
+        .section-bg-slideshow .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+        .section-bg-slideshow .bg-image.active {
+            opacity: 0.2;
+        }
+        #ai-nexus, #venture-hub {
+            position: relative;
+            overflow: hidden;
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 12px;
+            background: rgba(0,207,255,0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            line-height: 1.15;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--orange), #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .cyan-text {
+            color: var(--cyan);
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .cards-grid.small {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+        .icon-orange {
+            background: rgba(255,106,0,0.15);
+            color: var(--orange);
+        }
+        .icon-cyan {
+            background: rgba(0,207,255,0.15);
+            color: var(--cyan);
+        }
+        .pricing-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 30px 24px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .pricing-card.featured {
+            border-color: var(--orange);
+            box-shadow: 0 0 40px rgba(255,106,0,0.2);
+        }
+        .pricing-card .price {
+            font-size: 2rem;
+            font-weight: 900;
+            margin: 12px 0;
+        }
+        .pricing-card .features-list {
+            list-style: none;
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+        .pricing-card .features-list li {
+            padding: 6px 0;
+            font-size: 0.9rem;
+            color: #bbb;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pricing-card .features-list li::before {
+            content: '✓';
+            color: var(--cyan);
+            font-weight: 700;
+        }
+        .referral-badge {
+            display: inline-block;
+            background: rgba(37,211,102,0.15);
+            color: #25D366;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-left: 8px;
+        }
+        .tab-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .tab-nav button {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            color: #ccc;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .tab-nav button.active {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: #fff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .footer {
+            background: #111;
+            border-top: 1px solid var(--glass-border);
+            padding: 60px 24px 30px;
+        }
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .footer-content ul {
+            list-style: none;
+            color: #999;
+        }
+        .footer-content li {
+            margin-bottom: 8px;
+        }
+        .footer-content a {
+            color: #999;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .footer-content a:hover {
+            color: var(--orange);
+        }
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+        .chat-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+        }
+        .chat-bubble {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--orange);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(255,106,0,0.4);
+            border: none;
+            position: relative;
+        }
+        .chat-bubble .pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid var(--orange);
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .chat-panel {
+            display: none;
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 360px;
+            max-width: calc(100vw - 40px);
+            background: rgba(20,20,20,0.95);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+        .chat-panel.open {
+            display: block;
+        }
+        .chat-header {
+            background: rgba(255,106,0,0.2);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .chat-header .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .chat-body {
+            padding: 16px;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+        .chat-msg {
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            max-width: 85%;
+        }
+        .chat-msg.bot {
+            background: rgba(255,255,255,0.06);
+            color: #ddd;
+        }
+        .chat-msg.user {
+            background: var(--orange);
+            color: #fff;
+            margin-left: auto;
+        }
+        .chat-quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 16px 14px;
+        }
+        .chat-quick-reply {
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .chat-input-row {
+            display: flex;
+            padding: 10px 16px;
+            border-top: 1px solid var(--glass-border);
+            gap: 8px;
+        }
+        .chat-input-row input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+        }
+        .chat-send {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--cyan);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--black);
+            font-weight: 700;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal {
+            background: #1a1a1a;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 32px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--cyan);
+            color: var(--black);
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            z-index: 3000;
+            transition: transform 0.4s ease;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .floating-action-buttons {
+            position: fixed;
+            z-index: 998;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .floating-action-btn {
+            position: absolute;
+            pointer-events: auto;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            white-space: nowrap;
+            z-index: 998;
+        }
+        .floating-action-btn.visible {
+            opacity: 1;
+        }
+        .floating-action-btn .btn {
+            font-size: 0.8rem;
+            padding: 10px 18px;
+        }
+        .form-success {
+            color: #25D366;
+            background: rgba(37,211,102,0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        .form-error {
+            color: #ff4444;
+            background: rgba(255,68,68,0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        .active-link {
+            background: var(--orange) !important;
+            border-color: var(--orange) !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-dots"></div>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-action-buttons" id="floatingButtons">
+        <div class="floating-action-btn"><a href="#" onclick="openChatForProduct('Smart AI Chatbot (R1,899)')" class="btn btn-outline">🤖 Get AI Chatbot</a></div>
+        <div class="floating-action-btn"><a href="#" onclick="openChatForProduct('Book a Demo - AI Agents')" class="btn btn-outline">📅 Book a Demo</a></div>
+        <div class="floating-action-btn"><a href="#" onclick="openChatForProduct('Get Website / Be Online')" class="btn btn-outline">🌐 Get Website</a></div>
+        <div class="floating-action-btn"><a href="#" onclick="openChatForProduct('Book Consultation - Enterprise')" class="btn btn-outline">💼 Book Consultation</a></div>
+        <div class="floating-action-btn"><a href="#" onclick="openChatForProduct('Start My Business')" class="btn btn-outline">🚀 Start My Business</a></div>
+        <div class="floating-action-btn"><a href="#" onclick="openChatForProduct('Start Now')" class="btn btn-primary">⚡ Start Now</a></div>
+        <div class="floating-action-btn"><a href="#" onclick="openChatForProduct('Explore Business Opportunities')" class="btn btn-outline">🔍 Explore Opportunities</a></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="nav-logo" id="logoButton">
+                    <img id="rotatingLogo" src="https://i.postimg.cc/DzFb2GZL/1-20260603-231107-0000.png" alt="MZANSI DROP" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'90\' height=\'90\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23FF6A00\'/%3E%3Ctext x=\'50\' y=\'55\' font-size=\'14\' text-anchor=\'middle\' fill=\'white\'%3EMZANSI%3C/text%3E%3C/svg%3E';">
+                </div>
+                <div class="inline-menu" id="inlineMenu">
+                    <a data-section="ai-nexus">AI Nexus</a>
+                    <a data-section="venture-hub">Venture Hub</a>
+                    <a data-section="drop-earn">Drop N Earn</a>
+                </div>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">☰</button>
+            <div class="nav-links" id="navLinks">
+                <a data-section="ai-nexus">AI Nexus</a>
+                <a data-section="venture-hub">Venture Hub</a>
+                <a data-section="drop-earn">Drop N Earn</a>
+                <a data-section="ecosystem">Ecosystem</a>
+                <a href="#contact" class="nav-cta">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-video-container">
+            <video class="hero-video active" id="video1" autoplay muted loop playsinline>
+                <source src="https://files.catbox.moe/eij1ls.mp4" type="video/mp4">
+            </video>
+            <video class="hero-video" id="video2" autoplay muted loop playsinline>
+                <source src="https://files.catbox.moe/tbz126.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="video-indicator" id="videoIndicator">Video 1/2</div>
+        <div class="hero-content">
+            <p style="color:var(--cyan);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;">AI-Powered Ecosystem · Born in South Africa</p>
+            <h1>Connect<span class="dot">.</span> Sell<span class="dot">.</span> Scale<span class="dot">.</span></h1>
+            <p>Connecting Mzansi entrepreneurs to start, grow and scale businesses through AI-powered solutions, referral earning systems, venture systems, and Dropa logistics (coming soon).</p>
+            <p style="color:var(--orange);font-weight:600;">Mzansi African to the world.</p>
+            <div class="hero-buttons" style="margin-top:20px;">
+                <a data-section="ai-nexus" class="btn btn-primary quick-menu-link">Explore AI Nexus</a>
+                <a data-section="drop-earn" class="btn btn-cyan quick-menu-link">Start Earning</a>
+            </div>
+        </div>
+        
+        <!-- Rotating Banner (updated with division overviews, 45-second cycle) -->
+        <div id="rotatingBanner" class="rotating-banner"></div>
+
+        <div class="quick-menu" id="quickMenu">
+            <a data-section="ai-nexus" class="quick-menu-link">AI Nexus</a>
+            <a data-section="venture-hub" class="quick-menu-link">Venture Hub</a>
+            <a data-section="drop-earn" class="quick-menu-link">Drop N Earn</a>
+        </div>
+    </section>
+
+    <!-- AI NEXUS SECTION -->
+    <div class="page-section" data-section-id="ai-nexus" style="display: none;">
+        <section class="section" id="ai-nexus">
+            <div class="section-bg-slideshow" id="aiNexusBg"></div>
+            <span class="section-label">Division 1</span>
+            <h2 class="section-title">AI <span class="gradient-text">NEXUS</span></h2>
+            <p class="section-subtitle">Digital Services Division. AI-powered tools for modern businesses.</p>
+            <div class="cards-grid">
+                <div class="pricing-card"><div class="icon-circle icon-cyan">🤖</div><h3>Smart AI Chatbot</h3><div class="price">R1,899</div><ul class="features-list"><li>24/7 automated replies</li><li>WhatsApp integration</li><li>Lead capture</li><li>Customer support AI</li></ul><a href="#" onclick="openChatForProduct('Smart AI Chatbot (R1,899)')" class="btn btn-outline" style="width:100%;">Get AI Chatbot</a></div>
+                <div class="pricing-card"><div class="icon-circle icon-orange">🌐</div><h3>Starter AI Business Website</h3><div class="price">R2,899+</div><ul class="features-list"><li>1-5 page landing page</li><li>WhatsApp button</li><li>Email setup</li><li>Branding & lead capture</li></ul><a href="#" onclick="openChatForProduct('Starter AI Website (R2,899+)')" class="btn btn-outline" style="width:100%;">Get Website / Be Online</a></div>
+                <div class="pricing-card featured"><div style="position:absolute;top:12px;right:12px;background:var(--orange);color:#fff;font-size:0.7rem;padding:4px 10px;border-radius:12px;">POPULAR</div><div class="icon-circle icon-orange">⚡</div><h3>Business Growth System</h3><div class="price">R7,499</div><ul class="features-list"><li>Full business website</li><li>Chatbot + Booking system</li><li>SEO + Lead system</li><li>WhatsApp automation</li></ul><a href="#" onclick="openChatForProduct('Business Growth System (R7,499)')" class="btn btn-primary" style="width:100%;">Start Now</a></div>
+                <div class="pricing-card"><div class="icon-circle icon-cyan">👨‍💼</div><h3>AI Employees / Agents</h3><div class="price">From R899<span style="font-size:0.8rem;color:#999;">/pm</span></div><ul class="features-list"><li>AI assistants</li><li>Support AI agents</li><li>Sales AI employees</li><li>Help desk AI</li></ul><a href="#" onclick="openChatForProduct('AI Employees (from R899/pm)')" class="btn btn-outline" style="width:100%;">Book a Demo</a></div>
+                <div class="pricing-card"><div class="icon-circle icon-orange">🚀</div><h3>Advanced AI Agents</h3><div class="price">From R1,599<span style="font-size:0.8rem;color:#999;">/pm</span></div><ul class="features-list"><li>Multiple AI agents</li><li>Support systems</li><li>Sales automation</li><li>Help desk systems</li></ul><a href="#" onclick="openChatForProduct('Advanced AI Agents (from R1,599/pm)')" class="btn btn-outline" style="width:100%;">Book a Demo</a></div>
+                <div class="pricing-card"><div class="icon-circle icon-cyan">🏢</div><h3>Enterprise & Custom</h3><div class="price">Custom Quote</div><ul class="features-list"><li>Custom websites</li><li>Multi-location systems</li><li>Franchise & subdomain setups</li><li>CRM-style workflows</li></ul><a href="#" onclick="openChatForProduct('Enterprise Growth (Custom Quote)')" class="btn btn-outline" style="width:100%;">Book Consultation</a></div>
+                <div class="pricing-card"><div class="icon-circle icon-orange">🛠️</div><h3>Monthly AI Support</h3><div class="price">R499+<span style="font-size:0.8rem;color:#999;">/pm</span></div><ul class="features-list"><li>Updates & content changes</li><li>Optimisation</li><li>AI improvements</li><li>Post-purchase support</li></ul><a href="#" onclick="openChatForProduct('Monthly AI Support (R499+/pm)')" class="btn btn-outline" style="width:100%;">Subscribe</a></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- VENTURE HUB SECTION -->
+    <div class="page-section" data-section-id="venture-hub" style="display: none;">
+        <section class="section section-dark" id="venture-hub">
+            <div class="section-bg-slideshow" id="ventureHubBg"></div>
+            <span class="section-label">Division 2</span>
+            <h2 class="section-title">Mzansi <span class="cyan-text">Venture Hub</span></h2>
+            <p class="section-subtitle">Start a business from as little as R1,000. Stock + sales guidance + setup support.</p>
+            <div class="tab-nav" id="ventureTabs">
+                <button class="active" onclick="switchVentureTab('starter')">Starter Packs</button>
+                <button onclick="switchVentureTab('growth')">Growth Pack</button>
+                <button onclick="switchVentureTab('venture')">Venture Packs</button>
+                <button onclick="switchVentureTab('premium')">Premium</button>
+                <button onclick="switchVentureTab('equipment')">Equipment</button>
+                <button onclick="switchVentureTab('branding')">Branding</button>
+            </div>
+            <div class="tab-content active" id="tab-starter">
+                <div class="cards-grid">
+                    <div class="pricing-card"><div class="icon-circle icon-orange">📱</div><h3>Hustler Starter Pack</h3><div class="price">From R1,000</div><ul class="features-list"><li>Stock bundles</li><li>Pricing guide</li><li>Sales guide</li></ul><a href="#" onclick="openChatForProduct('Hustler Starter Pack (R1,000+)')" class="btn btn-outline" style="width:100%;">Start My Business</a></div>
+                    <div class="pricing-card"><div class="icon-circle icon-cyan">📦</div><h3>Categories Available</h3><p style="color:#bbb;font-size:0.9rem;">Accessories, electric appliances, beauty business, equipment & shelving, salon setups, township resale.</p><a href="#" onclick="openChatForProduct('Venture Hub Categories')" class="btn btn-outline" style="width:100%;">Explore Business Opportunities</a></div>
+                </div>
+            </div>
+            <div class="tab-content" id="tab-growth">
+                <div class="pricing-card featured" style="max-width:500px;"><div class="icon-circle icon-orange">📈</div><h3>Growth Pack</h3><div class="price">From R3,999</div><ul class="features-list"><li>Sales techniques (PDF guide)</li><li>Custom stock bundles</li><li>Higher-margin resale products</li></ul><a href="#" onclick="openChatForProduct('Growth Pack (R3,999+)')" class="btn btn-primary" style="width:100%;">Start Now</a></div>
+            </div>
+            <div class="tab-content" id="tab-venture">
+                <div class="pricing-card" style="max-width:500px;"><div class="icon-circle icon-orange">🏪</div><h3>Entrepreneurs Venture Pack</h3><div class="price">From R9,999</div><ul class="features-list"><li>Website (online store + chatbot)</li><li>Custom stock & equipment</li><li>Business plan & CIPC guidance</li><li>WhatsApp setup</li></ul><a href="#" onclick="openChatForProduct('Venture Pack (R9,999+)')" class="btn btn-outline" style="width:100%;">Start My Business</a></div>
+            </div>
+            <div class="tab-content" id="tab-premium">
+                <div class="pricing-card featured" style="max-width:500px;"><div style="position:absolute;top:12px;right:12px;background:var(--orange);color:#fff;font-size:0.7rem;padding:4px 10px;border-radius:12px;">PREMIUM</div><div class="icon-circle icon-orange">👑</div><h3>Premium Venture Pack</h3><div class="price">From R15,999+</div><ul class="features-list"><li>Custom stock tailored to your categories</li><li>Custom packaging solutions</li><li>Branding & retail identity upgrades</li><li>Advanced business structuring</li><li>Optional: website, AI assistant, marketing</li><li>Scalable expansion tools</li></ul><a href="#" onclick="openChatForProduct('Premium Venture Pack (R15,999+)')" class="btn btn-primary" style="width:100%;">Start Now</a></div>
+            </div>
+            <div class="tab-content" id="tab-equipment">
+                <div class="pricing-card" style="max-width:500px;"><div class="icon-circle icon-orange">🛒</div><h3>Equipment & Shelving</h3><div class="price">From R4,999</div><ul class="features-list"><li>Shelving & display units</li><li>Physical business setup</li></ul><a href="#" onclick="openChatForProduct('Equipment & Shelving (R4,999+)')" class="btn btn-outline" style="width:100%;">Start Now</a></div>
+            </div>
+            <div class="tab-content" id="tab-branding">
+                <div class="pricing-card" style="max-width:500px;"><div class="icon-circle icon-cyan">🎨</div><h3>Branding & Visibility</h3><div class="price">From R499+</div><ul class="features-list"><li>Flyers & posters</li><li>Catalogues & menus</li><li>Business cards & uniforms</li><li>Welcome boards</li></ul><a href="#" onclick="openChatForProduct('Branding Essentials (R499+)')" class="btn btn-outline" style="width:100%;">Start Now</a></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DROP N EARN SECTION -->
+    <div class="page-section" data-section-id="drop-earn" style="display: none;">
+        <section class="section" id="drop-earn">
+            <span class="section-label">Division 5</span>
+            <h2 class="section-title">Drop N <span class="gradient-text">Earn</span></h2>
+            <p class="section-subtitle">Referral Partner Program. Earn commissions referring clients into MZANSI DROP.</p>
+            <div class="cards-grid">
+                <div class="pricing-card"><div class="icon-circle icon-orange">🤖</div><h3>Smart AI Chatbot <span class="referral-badge">EARN R350</span></h3><div class="price">R1,899</div><a href="#" onclick="openChatForProduct('Drop N Earn - Chatbot Referral')" class="btn btn-whatsapp" style="width:100%;">Refer & Earn</a></div>
+                <div class="pricing-card"><div class="icon-circle icon-cyan">🌐</div><h3>Starter AI Website <span class="referral-badge">EARN R500</span></h3><div class="price">R2,799</div><a href="#" onclick="openChatForProduct('Drop N Earn - Website Referral')" class="btn btn-whatsapp" style="width:100%;">Refer & Earn</a></div>
+                <div class="pricing-card featured"><div class="icon-circle icon-orange">⚡</div><h3>Business Growth System <span class="referral-badge">EARN R1,000+</span></h3><div class="price">R7,499+</div><a href="#" onclick="openChatForProduct('Drop N Earn - Growth System Referral')" class="btn btn-primary" style="width:100%;">Refer & Earn</a></div>
+                <div class="pricing-card"><div class="icon-circle icon-cyan">🏢</div><h3>Enterprise & Custom <span class="referral-badge">EARN 10%+</span></h3><div class="price">Custom Quote</div><a href="#" onclick="openChatForProduct('Drop N Earn - Enterprise Referral')" class="btn btn-outline" style="width:100%;">Refer & Earn</a></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ECOSYSTEM SECTION -->
+    <div class="page-section" data-section-id="ecosystem" style="display: none;">
+        <section class="section section-dark" id="ecosystem">
+            <span class="section-label">Platform</span>
+            <h2 class="section-title">The <span class="cyan-text">Ecosystem</span></h2>
+            <div class="cards-grid small">
+                <div class="glass-card"><div class="icon-circle icon-orange">🤖</div><h3>1. AI Nexus</h3><p style="color:#bbb;font-size:0.85rem;">Digital services</p></div>
+                <div class="glass-card"><div class="icon-circle icon-cyan">📦</div><h3>2. Venture Hub</h3><p style="color:#bbb;font-size:0.85rem;">Business packs</p></div>
+                <div class="glass-card"><div class="icon-circle icon-orange">🧠</div><h3>3. SIZA AI</h3><p style="color:#bbb;font-size:0.85rem;">Assistant layer</p></div>
+                <div class="glass-card"><div class="icon-circle icon-cyan">📋</div><h3>4. Admin Desk</h3><p style="color:#bbb;font-size:0.85rem;">Business support</p></div>
+                <div class="glass-card"><div class="icon-circle icon-orange">💰</div><h3>5. Drop N Earn</h3><p style="color:#bbb;font-size:0.85rem;">Referral program</p></div>
+                <div class="glass-card"><div class="icon-circle icon-cyan">🚚</div><h3>6. Dropa Logistics</h3><p style="color:#bbb;font-size:0.85rem;">Coming soon</p></div>
+            </div>
+            <p style="text-align:center;margin-top:30px;color:var(--cyan);font-weight:600;">Platform → Ecosystem → Marketplace</p>
+        </section>
+    </div>
+
+    <!-- CONTACT SECTION (always visible) -->
+    <div id="contact">
+        <section class="section">
+            <span class="section-label">Contact</span>
+            <h2 class="section-title">Connect With <span class="gradient-text">Mzansi Drop</span></h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
+                <form class="contact-form" action="https://formspree.io/f/xvznbqob" method="POST" onsubmit="return handleContactSubmit(event)" style="display:flex;flex-direction:column;gap:14px;">
+                    <div class="form-success" id="contactSuccess">✓ Thank you! We will contact you shortly.</div>
+                    <div class="form-error" id="contactError">✗ Something went wrong. Please try again or WhatsApp us directly.</div>
+                    <input type="text" name="name" placeholder="Your Name" required style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#fff;">
+                    <input type="email" name="email" placeholder="Email Address" required style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#fff;">
+                    <input type="tel" name="phone" placeholder="WhatsApp Number" style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#fff;">
+                    <select name="service" style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#fff;"><option value="">Interested in...</option><option>AI Nexus - Smart Chatbot</option><option>AI Nexus - Website</option><option>AI Nexus - Growth System</option><option>Venture Hub</option><option>Drop N Earn</option><option>Other</option></select>
+                    <textarea name="message" placeholder="Tell us about your business..." style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#fff;min-height:100px;"></textarea>
+                    <input type="hidden" name="_subject" value="New MZANSI DROP Contact Form Submission">
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Send via WhatsApp & Email</button>
+                </form>
+                <div class="glass-card" style="padding:30px;">
+                    <div class="icon-circle icon-orange">💬</div>
+                    <h3>WhatsApp 24/7</h3>
+                    <p style="color:#bbb;margin:12px 0;">078 000 0639</p>
+                    <a href="https://wa.me/27780000639" target="_blank" class="btn btn-whatsapp" style="width:100%;">Chat Now</a>
+                    <p style="margin-top:16px;color:#666;">hello@mzansidrop.co.za</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h4>MZANSI DROP</h4>
+                <p style="color:#999;">AI-powered ecosystem for African entrepreneurs.</p>
+            </div>
+            <div>
+                <h4>Divisions</h4>
+                <ul>
+                    <li><a data-section="ai-nexus" class="footer-link">AI Nexus</a></li>
+                    <li><a data-section="venture-hub" class="footer-link">Venture Hub</a></li>
+                    <li><a onclick="openSizaChat()" style="cursor:pointer;">SIZA AI</a></li>
+                    <li><a data-section="drop-earn" class="footer-link">Drop N Earn</a></li>
+                    <li><a onclick="showToast('🚚 Dropa Logistics coming soon!')" style="cursor:pointer;">Dropa Logistics</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p style="color:#999;">📞 078 000 0639</p>
+                <p style="color:#999;">📧 hello@mzansidrop.co.za</p>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2025 MZANSI DROP ECOSYSTEM. Build. Sell. Supply. Deliver.</div>
+    </footer>
+
+    <!-- SIZA AI CHAT (Knowledge-based) -->
+    <div class="chat-widget">
+        <button class="chat-bubble" onclick="toggleChat()">🤖<span class="pulse"></span></button>
+        <div class="chat-panel" id="chatPanel">
+            <div class="chat-header"><div class="avatar">🤖</div><div><strong>SIZA AI</strong><div style="font-size:0.7rem;color:#aaa;">Mzansi Drop Assistant</div></div></div>
+            <div class="chat-body" id="chatBody"></div>
+            <div class="chat-input-row"><input type="text" id="chatInput" placeholder="Ask SIZA anything..." onkeypress="if(event.key==='Enter')sendChatMessage()"><button class="chat-send" onclick="sendChatMessage()">➤</button></div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="leadCaptureModal">
+        <div class="modal"><button class="modal-close" onclick="document.getElementById('leadCaptureModal').classList.remove('open')">✕</button>
+            <h3 style="color:var(--cyan);margin-bottom:12px;">Almost Done!</h3>
+            <p style="color:#999;margin-bottom:20px;">Just a few details and we'll connect you.</p>
+            <form id="leadForm" action="https://formspree.io/f/mlgkwlrd" method="POST" style="display:flex;flex-direction:column;gap:14px;" onsubmit="return handleLeadSubmit(event)">
+                <div class="form-success" id="leadSuccess">✓ Thank you! Redirecting to WhatsApp...</div>
+                <div class="form-error" id="leadError">✗ Something went wrong. Please try again.</div>
+                <input type="hidden" id="leadOutcome" name="outcome">
+                <input type="hidden" id="leadProduct" name="product">
+                <input type="hidden" name="_subject" value="New MZANSI DROP Lead Capture">
+                <input type="text" name="name" placeholder="Your Name" required style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#fff;">
+                <input type="email" name="email" placeholder="Email Address" required style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#fff;">
+                <input type="tel" name="phone" placeholder="WhatsApp Number" style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#fff;">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Continue to WhatsApp →</button>
+            </form>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // --- ROTATING VIDEOS (unchanged) ---
+        const video1 = document.getElementById('video1');
+        const video2 = document.getElementById('video2');
+        const videoIndicator = document.getElementById('videoIndicator');
+        let currentVideo = 1;
+        function switchVideo() {
+            if (currentVideo === 1) {
+                video1.classList.remove('active');
+                video2.classList.add('active');
+                video2.play();
+                currentVideo = 2;
+                videoIndicator.textContent = 'Video 2/2';
+            } else {
+                video2.classList.remove('active');
+                video1.classList.add('active');
+                video1.play();
+                currentVideo = 1;
+                videoIndicator.textContent = 'Video 1/2';
+            }
+        }
+        setInterval(switchVideo, 60000);
+        video1.muted = true;
+        video2.muted = true;
+        video1.play();
+
+        // --- ROTATING BANNER (Division overviews, 45-second cycle) ---
+        const bannerData = [
+            { 
+                title: "✨ AI Nexus ✨", 
+                desc: "Digital Services Division: Smart AI Chatbot (R1,899) • Starter AI Website (R2,899+) • Business Growth System (R7,499) • AI Employees from R899/pm • Advanced AI Agents from R1,599/pm • Enterprise & Custom • Monthly AI Support from R499/pm", 
+                link: "ai-nexus", 
+                btnText: "View All AI Solutions →" 
+            },
+            { 
+                title: "📦 Venture Hub 📦", 
+                desc: "Start a business from R1,000: Hustler Starter Pack • Growth Pack (R3,999) • Entrepreneurs Venture Pack (R9,999) • Premium Venture Pack (R15,999+) • Equipment & Shelving (R4,999) • Branding from R499+", 
+                link: "venture-hub", 
+                btnText: "Explore All Business Packs →" 
+            },
+            { 
+                title: "💰 Drop N Earn 💰", 
+                desc: "Referral Partner Program – earn commissions: Smart AI Chatbot (R350) • Starter AI Website (R500) • Business Growth System (R1,000+) • Enterprise (10%+). No startup cost!", 
+                link: "drop-earn", 
+                btnText: "Start Earning Today →" 
+            }
+        ];
+        let bannerIndex = 0;
+        const bannerContainer = document.getElementById('rotatingBanner');
+        function updateBanner() {
+            const data = bannerData[bannerIndex];
+            bannerContainer.innerHTML = `<h3>${data.title}</h3><p>${data.desc}</p><a href="#" class="btn-small" data-section="${data.link}">${data.btnText}</a>`;
+            const btn = bannerContainer.querySelector('.btn-small');
+            if (btn) btn.addEventListener('click', (e) => { e.preventDefault(); showSection(data.link); });
+            bannerIndex = (bannerIndex + 1) % bannerData.length;
+        }
+        updateBanner();
+        setInterval(updateBanner, 45000); // Changed from 120000 to 45000 (45 seconds)
+
+        // --- KNOWLEDGE BASE FOR SIZA AI (unchanged) ---
+        const sizaKnowledge = {
+            "what is mzansi drop": "MZANSI DROP is an AI-powered ecosystem that connects entrepreneurs to start, grow, and scale businesses through AI-powered solutions, business opportunities, referral earning systems, and future logistics infrastructure. Born in South Africa. Vision: Mzansi African to the World.",
+            "what is mzansi drop?": "MZANSI DROP is an AI-powered ecosystem that connects entrepreneurs to start, grow, and scale businesses through AI-powered solutions, business opportunities, referral earning systems, and future logistics infrastructure.",
+            "ecosystem": "The MZANSI DROP ecosystem consists of 6 divisions: 1. AI Nexus, 2. Venture Hub, 3. SIZA AI, 4. Admin Desk, 5. Drop N Earn, 6. Dropa Logistics.",
+            "divisions": "The 6 divisions are: AI Nexus (digital services), Venture Hub (business packs), SIZA AI (assistant), Admin Desk (business support), Drop N Earn (referral program), Dropa Logistics (coming soon).",
+            "ai nexus": "AI Nexus is the Digital Services Division providing AI-powered solutions for modern businesses. Services include Smart AI Chatbot, Starter AI Website, Business Growth System, AI Employees, Advanced AI Agents, Enterprise solutions, and Monthly AI Support.",
+            "smart ai chatbot": "The Smart AI Chatbot costs R1,899 and includes 24/7 automated replies, WhatsApp integration, lead capture, and customer support AI.",
+            "starter ai website": "The Starter AI Business Website costs from R2,899 and includes a 1-5 page landing page, WhatsApp button, email setup, branding, and lead capture.",
+            "business growth system": "The Business Growth System costs R7,499 and includes a full business website, AI chatbot, booking system, SEO, lead generation, and WhatsApp automation.",
+            "ai employees": "AI Employees (AI Agents) start from R899 per month and include AI assistants, support agents, sales agents, and help desk AI.",
+            "advanced ai agents": "Advanced AI Agents start from R1,599 per month and include multiple AI agents, sales automation, support systems, and help desk systems.",
+            "enterprise": "Enterprise & Custom solutions are custom quoted and include custom websites, franchise systems, multi-location systems, CRM workflows, and custom business automation.",
+            "monthly ai support": "Monthly AI Support starts from R499 per month and includes updates, optimisation, AI improvements, and ongoing support.",
+            "venture hub": "Venture Hub helps entrepreneurs start businesses from as little as R1,000. Includes stock, setup support, sales guidance, and business opportunities.",
+            "hustler starter pack": "The Hustler Starter Pack starts from R1,000 and includes starter stock bundles, pricing guide, and sales guide. Ideal for first-time entrepreneurs.",
+            "growth pack": "The Growth Pack starts from R3,999 and includes custom stock bundles, higher-margin products, and a sales techniques guide.",
+            "entrepreneurs venture pack": "The Entrepreneurs Venture Pack starts from R9,999 and includes a website with online store and chatbot, stock, equipment, business plan guidance, CIPC guidance, and WhatsApp setup.",
+            "premium venture pack": "The Premium Venture Pack starts from R15,999+ and includes custom stock, custom packaging, retail branding, business structuring, expansion tools, and optional AI services.",
+            "equipment": "Equipment & Shelving starts from R4,999 and includes shelving, display units, and business setup equipment.",
+            "branding": "Branding & Visibility starts from R499+ and includes flyers, posters, catalogues, menus, business cards, uniforms, and welcome boards.",
+            "drop n earn": "Drop N Earn is the referral partner program. No startup cost. You earn commissions by referring clients. Examples: Smart AI Chatbot earns approx R350, Starter AI Website earns approx R500, Business Growth System earns R1,000+, Enterprise earns percentage-based commissions.",
+            "how to earn": "You can earn by referring clients to MZANSI DROP. Commissions vary by product. There is no startup cost and you can participate flexibly.",
+            "admin desk": "Admin Desk provides business support services including administrative support, business assistance, documentation support, and general business operations support.",
+            "siza ai": "SIZA AI is the official AI assistant of MZANSI DROP. It helps visitors understand services, compare solutions, explore opportunities, and connect with MZANSI DROP.",
+            "who are you": "I am SIZA AI, the official assistant of MZANSI DROP. I'm here to help you understand our ecosystem, services, and opportunities.",
+            "hello": "Hello 👋 I'm SIZA AI, the official assistant of MZANSI DROP. I can help you explore AI Nexus, Venture Hub, Drop N Earn, Admin Desk, and other opportunities within the MZANSI DROP ecosystem. How can I help you today?",
+            "hi": "Hello 👋 I'm SIZA AI. How can I help you with MZANSI DROP today?",
+            "dropa logistics": "Dropa Logistics is the future logistics division of MZANSI DROP. Status: Coming soon.",
+            "contact": "You can reach MZANSI DROP via WhatsApp at 078 000 0639 or email at hello@mzansidrop.co.za.",
+            "whatsapp": "The WhatsApp number is 078 000 0639.",
+            "email": "The email address is hello@mzansidrop.co.za."
+        };
+        
+        function getSizaAnswer(question) {
+            const q = question.toLowerCase().trim();
+            if (sizaKnowledge[q]) return sizaKnowledge[q];
+            if (q.includes("chatbot")) return sizaKnowledge["smart ai chatbot"];
+            if (q.includes("website") && (q.includes("starter") || q.includes("ai website"))) return sizaKnowledge["starter ai website"];
+            if (q.includes("growth system")) return sizaKnowledge["business growth system"];
+            if (q.includes("ai employee") || q.includes("ai agent")) return sizaKnowledge["ai employees"];
+            if (q.includes("advanced ai agent")) return sizaKnowledge["advanced ai agents"];
+            if (q.includes("enterprise")) return sizaKnowledge["enterprise"];
+            if (q.includes("monthly support")) return sizaKnowledge["monthly ai support"];
+            if (q.includes("hustler")) return sizaKnowledge["hustler starter pack"];
+            if (q.includes("growth pack")) return sizaKnowledge["growth pack"];
+            if (q.includes("entrepreneurs venture") || q.includes("venture pack")) return sizaKnowledge["entrepreneurs venture pack"];
+            if (q.includes("premium venture")) return sizaKnowledge["premium venture pack"];
+            if (q.includes("equipment") || q.includes("shelving")) return sizaKnowledge["equipment"];
+            if (q.includes("branding")) return sizaKnowledge["branding"];
+            if (q.includes("earn") || q.includes("referral") || q.includes("commission")) return sizaKnowledge["drop n earn"];
+            if (q.includes("admin")) return sizaKnowledge["admin desk"];
+            if (q.includes("what is mzansi") || q.includes("what is mzansi drop")) return sizaKnowledge["what is mzansi drop"];
+            if (q.includes("divisions") || q.includes("ecosystem")) return sizaKnowledge["divisions"];
+            if (q.includes("contact") || q.includes("whatsapp")) return sizaKnowledge["contact"];
+            if (q.includes("price") || q.includes("cost") || q.includes("how much")) {
+                return "Please tell me which specific product or pack you're interested in (e.g., Smart AI Chatbot, Hustler Starter Pack, Business Growth System), and I'll give you the exact price.";
+            }
+            return null;
+        }
+        
+        // --- SIZA AI Functions (using knowledge base) ---
+        const WHATSAPP = '27780000639';
+        const WA_LINK = `https://wa.me/${WHATSAPP}`;
+        const OUTCOME = { QUOTE:'get_quote', DEMO:'book_demo', EARN:'join_drop_earn', PACKAGE:'start_package', WA:'whatsapp_contact' };
+        
+        let chatOpen = false;
+        function toggleChat() {
+            chatOpen = !chatOpen;
+            document.getElementById('chatPanel').classList.toggle('open', chatOpen);
+            if (chatOpen && !window.chatInitialized) {
+                window.chatInitialized = true;
+                addBot("Hello 👋 I'm SIZA AI, the official assistant of MZANSI DROP.\n\nI can help you explore AI Nexus, Venture Hub, Drop N Earn, Admin Desk, and other opportunities within the MZANSI DROP ecosystem.\n\nHow can I help you today?");
+            }
+        }
+        function addBot(text) {
+            const b = document.getElementById('chatBody');
+            const d = document.createElement('div');
+            d.className = 'chat-msg bot';
+            d.innerHTML = text.replace(/\n/g, '<br>');
+            b.appendChild(d);
+            b.scrollTop = b.scrollHeight;
+        }
+        function addUser(text) {
+            const b = document.getElementById('chatBody');
+            const d = document.createElement('div');
+            d.className = 'chat-msg user';
+            d.textContent = text;
+            b.appendChild(d);
+            b.scrollTop = b.scrollHeight;
+        }
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            addUser(msg);
+            input.value = '';
+            const answer = getSizaAnswer(msg);
+            if (answer) {
+                addBot(answer);
+            } else {
+                addBot("I'm not sure about that. Please ask about our divisions (AI Nexus, Venture Hub, Drop N Earn, Admin Desk, Dropa Logistics), specific products, or contact details. You can also WhatsApp us at 078 000 0639 for personal assistance.");
+            }
+        }
+        function openChatForProduct(productName) {
+            if (!chatOpen) toggleChat();
+            setTimeout(() => {
+                addUser(`I'm interested in ${productName}`);
+                const answer = getSizaAnswer(productName);
+                if (answer) addBot(answer);
+                else addBot(`Thank you for your interest in ${productName}. Please provide your details in the form so we can assist you further.`);
+                document.getElementById('leadOutcome').value = 'get_quote';
+                document.getElementById('leadProduct').value = productName;
+                document.getElementById('leadCaptureModal').classList.add('open');
+            }, 500);
+        }
+        function openSizaChat() {
+            if (!chatOpen) toggleChat();
+        }
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+        
+        // --- LEAD FORM & CONTACT FORM (unchanged) ---
+        async function handleLeadSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                outcome: formData.get('outcome'),
+                product: formData.get('product'),
+                ts: new Date().toISOString()
+            };
+            const l = JSON.parse(localStorage.getItem('siza_leads') || '[]');
+            l.push(data);
+            localStorage.setItem('siza_leads', JSON.stringify(l));
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            document.getElementById('leadSuccess').style.display = 'none';
+            document.getElementById('leadError').style.display = 'none';
+            try {
+                const response = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+                if (response.ok) {
+                    document.getElementById('leadSuccess').style.display = 'block';
+                    const whatsappMsg = encodeURIComponent(`Hi Mzansi Drop! I'm interested in ${data.product || 'your services'}.\n\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}`);
+                    window.open(`${WA_LINK}?text=${whatsappMsg}`, '_blank');
+                    setTimeout(() => { document.getElementById('leadCaptureModal').classList.remove('open'); form.reset(); document.getElementById('leadSuccess').style.display = 'none'; }, 2000);
+                } else throw new Error('Formspree error');
+            } catch (error) {
+                document.getElementById('leadError').style.display = 'block';
+                const whatsappMsg = encodeURIComponent(`Hi Mzansi Drop! I'm interested in ${data.product || 'your services'}.\n\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}`);
+                window.open(`${WA_LINK}?text=${whatsappMsg}`, '_blank');
+                setTimeout(() => { document.getElementById('leadCaptureModal').classList.remove('open'); document.getElementById('leadError').style.display = 'none'; }, 3000);
+            } finally { submitBtn.textContent = originalText; submitBtn.disabled = false; }
+            return false;
+        }
+        async function handleContactSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            document.getElementById('contactSuccess').style.display = 'none';
+            document.getElementById('contactError').style.display = 'none';
+            const whatsappMsg = encodeURIComponent(`Hi Mzansi Drop!\n\nName: ${formData.get('name')}\nEmail: ${formData.get('email')}\nPhone: ${formData.get('phone') || ''}\nService: ${formData.get('service')}\nMessage: ${formData.get('message') || ''}`);
+            try {
+                const response = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+                if (response.ok) {
+                    document.getElementById('contactSuccess').style.display = 'block';
+                    window.open(`${WA_LINK}?text=${whatsappMsg}`, '_blank');
+                    form.reset();
+                    setTimeout(() => document.getElementById('contactSuccess').style.display = 'none', 5000);
+                } else throw new Error('Formspree error');
+            } catch (error) {
+                document.getElementById('contactError').style.display = 'block';
+                window.open(`${WA_LINK}?text=${whatsappMsg}`, '_blank');
+                setTimeout(() => document.getElementById('contactError').style.display = 'none', 5000);
+            } finally { submitBtn.textContent = originalText; submitBtn.disabled = false; }
+            return false;
+        }
+        
+        // --- NAVIGATION (show/hide sections, logo returns to hero) ---
+        const allSections = ['ai-nexus', 'venture-hub', 'drop-earn', 'ecosystem'];
+        const heroSection = document.querySelector('.hero-section');
+        function showSection(sectionId) {
+            allSections.forEach(id => {
+                const el = document.querySelector(`.page-section[data-section-id="${id}"]`);
+                if (el) el.style.display = id === sectionId ? 'block' : 'none';
+            });
+            if (heroSection) heroSection.style.display = 'none';
+            if (sectionId) {
+                const target = document.querySelector(`.page-section[data-section-id="${sectionId}"]`);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                else window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            document.querySelectorAll('[data-section]').forEach(link => {
+                if (link.getAttribute('data-section') === sectionId) link.classList.add('active-link');
+                else link.classList.remove('active-link');
+            });
+        }
+        function showHero() {
+            if (heroSection) heroSection.style.display = 'flex';
+            allSections.forEach(id => {
+                const el = document.querySelector(`.page-section[data-section-id="${id}"]`);
+                if (el) el.style.display = 'none';
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.querySelectorAll('[data-section]').forEach(link => link.classList.remove('active-link'));
+        }
+        function attachMenuHandlers() {
+            const selectors = ['.nav-links a[data-section]', '.quick-menu-link[data-section]', '.footer-link[data-section]', '.inline-menu a[data-section]'];
+            selectors.forEach(sel => {
+                document.querySelectorAll(sel).forEach(link => {
+                    link.removeEventListener('click', menuClickHandler);
+                    link.addEventListener('click', menuClickHandler);
+                });
+            });
+        }
+        function menuClickHandler(e) {
+            const sectionId = e.currentTarget.getAttribute('data-section');
+            if (sectionId && allSections.includes(sectionId)) {
+                showSection(sectionId);
+                const navLinksDiv = document.getElementById('navLinks');
+                if (navLinksDiv && navLinksDiv.classList.contains('open')) navLinksDiv.classList.remove('open');
+                e.preventDefault();
+            } else if (e.currentTarget.classList.contains('nav-cta')) {
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                const navLinksDiv = document.getElementById('navLinks');
+                if (navLinksDiv) navLinksDiv.classList.remove('open');
+                e.preventDefault();
+            }
+        }
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinksDiv = document.getElementById('navLinks');
+        if (mobileToggle && navLinksDiv) {
+            mobileToggle.addEventListener('click', () => navLinksDiv.classList.toggle('open'));
+            navLinksDiv.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinksDiv.classList.remove('open')));
+        }
+        const logoBtn = document.getElementById('logoButton');
+        if (logoBtn) logoBtn.addEventListener('click', (e) => { e.preventDefault(); showHero(); });
+        
+        showHero();
+        attachMenuHandlers();
+        
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+        
+        // Rotating logo (unchanged)
+        const logos = ["https://i.postimg.cc/DzFb2GZL/1-20260603-231107-0000.png","https://i.postimg.cc/vmzxDmgW/2-20260603-231054-0001.png","https://i.postimg.cc/1zHV4znr/20260603-225713-0000.png","https://i.postimg.cc/9fpwzfRp/Enhance-clarity-and-quality-make-it-circular-shape-20260525-203603-0000.jpg","https://i.postimg.cc/HLH7pMxQ/IMG-20260602-WA0008.jpg","https://i.postimg.cc/cJZ8s3HF/Mzansi-Logo-Layout-(White-Text)-20260603-230552-0000.png"];
+        let logoIndex = 0; const logoImg = document.getElementById('rotatingLogo'); if (logoImg) { setInterval(() => { logoIndex = (logoIndex + 1) % logos.length; logoImg.src = logos[logoIndex]; }, 4000); }
+        
+        // Background slideshows
+        function initSlideshow(containerId, urls, interval = 8000) {
+            const container = document.getElementById(containerId);
+            if (!container || !urls.length) return;
+            container.innerHTML = '';
+            const images = urls.map(url => { const div = document.createElement('div'); div.className = 'bg-image'; div.style.backgroundImage = `url('${url}')`; container.appendChild(div); return div; });
+            let current = 0; if (images.length) images[current].classList.add('active');
+            setInterval(() => { images[current].classList.remove('active'); current = (current + 1) % images.length; images[current].classList.add('active'); }, interval);
+        }
+        const aiNexusImages = ["https://i.postimg.cc/fRXD8gM2/IMG-20260610-WA0007.jpg","https://i.postimg.cc/MpRq9rz3/IMG-20260610-WA0008.jpg","https://i.postimg.cc/dVdw5SJW/IMG-20260610-WA0009.jpg","https://i.postimg.cc/sxBtvvXc/IMG-20260610-WA0011.jpg","https://i.postimg.cc/NFWZTB9P/IMG-20260610-WA0011.jpg","https://i.postimg.cc/x8kWccCg/IMG-20260610-WA0012.jpg","https://i.postimg.cc/vTpC9bg3/IMG-20260610-WA0012.jpg","https://i.postimg.cc/zXzxtL5c/IMG-20260602-WA0010.jpg","https://i.postimg.cc/zXzxtL5P/IMG-20260602-WA0011.jpg","https://i.postimg.cc/VLfKGSmQ/IMG-20260602-WA0012.jpg","https://i.postimg.cc/dts5H7vj/IMG-20260602-WA0014.jpg","https://i.postimg.cc/c4xF9KZh/IMG-20260602-WA0016.jpg","https://i.postimg.cc/rFVfndM6/IMG-20260602-WA0017.jpg","https://i.postimg.cc/tCqBS1yK/IMG-20260602-WA0018.jpg","https://i.postimg.cc/9FmL84Vg/IMG-20260602-WA0020.jpg","https://i.postimg.cc/wTqwftH0/IMG-20260602-WA0023.jpg","https://i.postimg.cc/gkzgSwdS/IMG-20260602-WA0024.jpg","https://i.postimg.cc/RVSgs39G/IMG-20260602-WA0026.jpg"];
+        const ventureImages = ["https://i.postimg.cc/qMWCtYmZ/IMG-20260610-WA0001.jpg","https://i.postimg.cc/2SvLnwJH/IMG-20260610-WA0002.jpg","https://i.postimg.cc/MpRf1D4d/IMG-20260610-WA0004.jpg","https://i.postimg.cc/W1rq0nKy/IMG-20260610-WA0004.jpg","https://i.postimg.cc/JzJHjqgp/IMG-20260610-WA0005.jpg","https://i.postimg.cc/t4PnF5wy/IMG-20260610-WA0005.jpg","https://i.postimg.cc/Hk58b2Rm/IMG-20260610-WA0006.jpg"];
+        initSlideshow('aiNexusBg', aiNexusImages, 8000); initSlideshow('ventureHubBg', ventureImages, 8000);
+        
+        // SIZA auto suggestions
+        let suggestionIdx = 0;
+        const suggestionMessages = ["💡 Need help? Ask me about AI Nexus, Venture Hub, or Drop N Earn!", "📦 Want to start a business? Venture Hub packs from R1,000.", "💰 Earn R350+ per referral with Drop N Earn – no startup cost!", "🤖 Smart AI Chatbot – 24/7 support for only R1,899.", "🌐 Get your business online with a Starter AI Website from R2,899."];
+        function sendAutoSuggestion() { if (!chatOpen) toggleChat(); setTimeout(() => { addBot(suggestionMessages[suggestionIdx % suggestionMessages.length]); suggestionIdx++; }, 500); }
+        setTimeout(() => { sendAutoSuggestion(); setTimeout(() => { sendAutoSuggestion(); setInterval(sendAutoSuggestion, 45000); }, 30000); }, 8000);
+        
+        // Floating buttons animation
+        const fbtns = document.querySelectorAll('.floating-action-btn');
+        const positions = [{ top: '15%', left: '5%' }, { top: '20%', right: '5%' }, { top: '40%', left: '8%' }, { top: '55%', right: '6%' }, { top: '70%', left: '4%' }, { top: '80%', right: '8%' }, { top: '10%', left: '50%' }];
+        fbtns.forEach((btn, i) => { const pos = positions[i % positions.length]; if (pos.top) btn.style.top = pos.top; if (pos.left) btn.style.left = pos.left; if (pos.right) btn.style.right = pos.right; });
+        let cycleIdx = 0; function cycleFloatingButtons() { fbtns.forEach(b => b.classList.remove('visible')); const current = fbtns[cycleIdx % fbtns.length]; if (current) { current.classList.add('visible'); setTimeout(() => current.classList.remove('visible'), 2000); } cycleIdx++; setTimeout(cycleFloatingButtons, 7000); }
+        setTimeout(cycleFloatingButtons, 2000);
+        
+        function switchVentureTab(tab) {
+            const btns = document.querySelectorAll('#ventureTabs button');
+            btns.forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            const contents = document.querySelectorAll('#venture-hub .tab-content');
+            contents.forEach(c => c.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+        }
+    </script>
+</body>
+</html>
